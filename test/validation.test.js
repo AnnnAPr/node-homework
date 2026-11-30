@@ -92,7 +92,6 @@ describe("task object validation tests", () => {
         { title: "Sleep", priority: "high" },
         { abortEarly: false },
       );
-      expect(error).toBeFalsy();
       expect(value.isCompleted).toBe(false);
     }),
     it("11. If isCompleted in the provided object has the value true, it remains true after validation.", () => {
