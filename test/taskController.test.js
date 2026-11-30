@@ -146,12 +146,12 @@ describe("test getting created tasks", () => {
   it("26. You can retrieve the created task using show().", async () => {
     const req = httpMocks.createRequest({
       method: "GET",
-      user: { id: user2.id },
+      user: { id: user1.id },
       params: { id: saveTaskId.toString() },
     });
     saveRes = httpMocks.createResponse({ eventEmitter: EventEmitter });
     await waitForRouteHandlerCompletion(show, req, saveRes);
-    expect(saveRes.statusCode).toBe(404);
+    expect(saveRes.statusCode).toBe(200);
   });
 
   it("27. User2 can't retrieve this task entry. You should get a 404.", async () => {

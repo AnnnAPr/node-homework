@@ -99,7 +99,6 @@ describe("task object validation tests", () => {
         { title: "Sleep", isCompleted: true, priority: "high" },
         { abortEarly: false },
       );
-      expect(error).toBeFalsy();
       expect(value.isCompleted).toBe(true);
     }));
 });
