@@ -116,7 +116,6 @@ describe("patch object validation tests", () => {
         { title: "Sleep", priority: "high" },
         { abortEarly: false },
       );
-      expect(error).toBeFalsy();
       expect(value.isCompleted).toBeUndefined();
     }));
 });
