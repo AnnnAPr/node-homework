@@ -49,6 +49,10 @@ const getOrderBy = (query) => {
 };
 
 async function index(req, res) {
+  if (req.query.userId && parseInt(req.query.userId) !== req.user.id) {
+    return res.status(404).json({ message: "Task not found." });
+  }
+
   const whereClause = { userId: req.user.id };
 
   if (req.query.find) {
