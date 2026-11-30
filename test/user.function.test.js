@@ -3,7 +3,6 @@ const request = require("supertest");
 process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
 const prisma = require("../db/prisma");
 let agent;
-let saveRes;
 const { app, server } = require("../app");
 
 beforeAll(async () => {
