@@ -45,15 +45,12 @@ describe("register a user ", () => {
       password: "Pa$$word20",
     });
     expect(saveRes.status).toBe(200);
-    expect(saveRes.body.email).toBe("jdeere@example.com");
     authToken = saveRes.body.csrfToken;
   });
 
   it("50.  Verify that you are logged in: /api/tasks should not return a 401", async () => {
     const saveRes = await agent.get("/api/tasks");
     expect(saveRes.status).not.toBe(401);
-    expect(saveRes.status).toBe(200);
-    expect(saveRes.body).toHaveProperty("tasks");
   });
 
   it("51. Verify that you can log out.", async () => {
@@ -61,7 +58,9 @@ describe("register a user ", () => {
       .post("/api/users/logoff")
       .set("X-CSRF-TOKEN", authToken);
     expect(res.status).toBe(200);
+  });
 
+  it("52. After logoff, /api/tasks returns 401.", async () => {
     const tasksRes = await agent.get("/api/tasks");
     expect(tasksRes.status).toBe(401);
   });

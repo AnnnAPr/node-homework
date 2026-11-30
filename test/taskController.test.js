@@ -220,7 +220,7 @@ describe("update and delete of tasks.", () => {
       params: { id: saveTaskId.toString() },
     });
     saveRes = httpMocks.createResponse({ eventEmitter: EventEmitter });
-    await waitForRouteHandlerCompletion(index, req, saveRes);
-    expect(saveRes.statusCode).toBe(200);
+    await waitForRouteHandlerCompletion(show, req, saveRes);
+    expect(saveRes.statusCode).toBe(404);
   });
 });
