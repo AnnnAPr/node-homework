@@ -13,7 +13,7 @@ async function create(req, res, next) {
     const task = await prisma.task.create({
       data: {
         title: value.title,
-        isCompleted: value.isCompleted || false,
+        isCompleted: value.isCompleted,
         priority: value.priority || "medium",
         userId: req.user.id,
       },
