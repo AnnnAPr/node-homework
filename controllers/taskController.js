@@ -13,7 +13,7 @@ async function create(req, res, next) {
     const task = await prisma.task.create({
       data: {
         title: value.title,
-        isCompleted: value.isCompleted || false,
+        isCompleted: value.isCompleted,
         priority: value.priority || "medium",
         userId: req.user.id,
       },
@@ -49,6 +49,10 @@ const getOrderBy = (query) => {
 };
 
 async function index(req, res) {
+  if (req.query.userId && parseInt(req.query.userId) !== req.user.id) {
+    return res.status(404).json({ message: "Task not found." });
+  }
+
   const whereClause = { userId: req.user.id };
 
   if (req.query.find) {
