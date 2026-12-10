@@ -7,7 +7,7 @@ A Node.js/Express REST API with user authentication, task management, AI chat as
 This project is a backend API built with Node.js and Express that provides:
 - User registration, login, and JWT-based authentication
 - Task CRUD operations (create, read, update, delete)
-- AI-powered chat assistant using OpenAI
+- AI-powered chat assistant using GoogleGenerativeAI
 - Analytics endpoints with pagination and search
 - Interactive Swagger API documentation at `/api-docs`
 - PostgreSQL database integration with Prisma ORM
@@ -45,7 +45,6 @@ DB_URL=postgresql://<username>@localhost/nodehomework?host=/tmp
 DATABASE_URL=postgresql://<username>@localhost/tasklist?host=/tmp
 TEST_DATABASE_URL=postgresql://<username>@localhost/testtasklist?host=/tmp
 JWT_SECRET=your-secure-random-string
-OPENAI_API_KEY=your-openai-api-key
 RECAPTCHA_SECRET=your-recaptcha-secret
 RECAPTCHA_BYPASS=your-bypass
 GEMINI_API_KEY=your-api-key
