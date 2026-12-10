@@ -1,1 +1,12 @@
 https://node-homework-2026.onrender.com/
+
+Extra features implemented:
+
+1. **AI Chat Assistant** (controllers/aiController.js, routes/aiRoutes.js)
+   - Endpoint: `POST /api/ai/chat` — accepts `{ "message": "your question" }` and returns an AI-generated response using OpenAI.
+   - Test: Send a POST request with JSON body `{ "message": "your question" }`. reCAPTCHA is bypassed in "demo" mode for reviewer testing.
+
+2. **Swagger API Documentation** (app.js, swagger.js)
+   - Available at `/api-docs` — interactive Swagger UI for exploring and testing all API endpoints.
+   - Live demo: `https://node-homework-2026.onrender.com/api-docs`
+   - Test: Open the link in a browser to view the API spec and try endpoints directly. reCAPTCHA is bypassed in "demo" mode for reviewer testing.
