@@ -2,7 +2,7 @@ const { GoogleGenerativeAI } = require("@google/generative-ai");
 const prisma = require("../db/prisma");
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-4-hydrogen" });
+const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
 const SYSTEM_PROMPT = `
 You are an AI assistant for a personal task manager app. You can ONLY help with the user's tasks.
