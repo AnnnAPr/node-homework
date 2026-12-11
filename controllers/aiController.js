@@ -16,7 +16,6 @@ async function chat(req, res) {
   const { message } = req.body || {};
   const userId = req.user.id;
 
-
   if (!message) {
     return res.status(400).json({ error: "Message is required" });
   }
@@ -74,10 +73,8 @@ async function chat(req, res) {
     }
 
     if (parsed.action === "mark_complete") {
-      const where =
-        !parsed.title || /all/i.test(parsed.title)
-          ? { userId }
-          : { userId, title: parsed.title };
+      const isAll = !parsed.title || parsed.title.toLowerCase() === "all";
+      const where = isAll ? { userId } : { userId, title: parsed.title };
 
       const result = await prisma.task.updateMany({
         where,
