@@ -4,7 +4,7 @@ const prisma = require("../db/prisma");
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash-lite" });
 
-const ALLOWED_ACTIONS = ["create_task", "update_task", "mark_complete", "list_tasks", "off_topic"];
+const ALLOWED_ACTIONS = ["create_task", "update_task", "mark_complete", "mark_incomplete", "list_tasks", "off_topic"];
 const MAX_TITLE_LENGTH = 255;
 const MAX_CONTEXT_TASKS = 50;
 
@@ -21,9 +21,11 @@ const SYSTEM_PROMPT = `
      - create_task: {"action":"create_task","title":"<string>","priority":"<low|medium|high>"}
      - update_task: {"action":"update_task","title":"<string>","priority":"<low|medium|high>","isCompleted":<boolean>}
      - mark_complete: {"action":"mark_complete","title":"<string or \"all\">"}
+     - mark_incomplete: {"action":"mark_incomplete","title":"<string or \"all\">"}
      - list_tasks: {"action":"list_tasks"}
   4. For "mark all tasks done" or "mark everything complete", use title: "all".
-  5. If the user asks anything unrelated to their tasks (e.g. "who was first president of america"), return: {"action":"off_topic"}
+  5. For "mark all tasks incomplete" or "mark everything incomplete", use action: "mark_incomplete", title: "all".
+  6. If the user asks anything unrelated to their tasks (e.g. "who was first president of america"), return: {"action":"off_topic"}
 `;
 
 function sanitizeInput(str) {
@@ -140,6 +142,26 @@ async function chat(req, res) {
       });
       return res.status(200).json({
         reply: `Marked ${updateResult.count} task(s) as complete.`,
+        count: updateResult.count,
+        tasks,
+      });
+    }
+
+    if (parsed.action === "mark_incomplete") {
+      const isAll = !parsed.title || parsed.title.toLowerCase() === "all";
+      const where = isAll ? { userId } : { userId, title: parsed.title?.trim() };
+
+      const updateResult = await prisma.task.updateMany({
+        where,
+        data: { isCompleted: false },
+      });
+      const tasks = await prisma.task.findMany({
+        where: { userId },
+        select: { id: true, title: true, isCompleted: true, priority: true },
+        orderBy: { createdAt: "desc" },
+      });
+      return res.status(200).json({
+        reply: `Marked ${updateResult.count} task(s) as incomplete.`,
         count: updateResult.count,
         tasks,
       });
