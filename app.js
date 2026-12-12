@@ -5,6 +5,10 @@ const cookieParser = require("cookie-parser");
 
 const app = express();
 
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpec = require("./swagger");
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec, { swaggerOptions: { withCredentials: true } }));
+
 app.set("trust proxy", 1);
 const helmet = require("helmet");
 const { xss } = require("express-xss-sanitizer");
@@ -42,6 +46,9 @@ app.use("/api/analytics", jwtMiddleware, analyticsRouter);
 
 const userRouter = require("./routes/userRoutes");
 app.use("/api/users", userRouter);
+
+const aiRoutes = require("./routes/aiRoutes");
+app.use("/api/ai", aiRoutes);
 
 app.post("/testpost", (req, res) => {
   res.status(200).json({
