@@ -73,17 +73,15 @@ router.post("/logon", logon);
  *     description: Clears the JWT cookie and logs the user out
  *     security:
  *       - cookieAuth: []
+ *     parameters:
+ *       - in: header
+ *         name: X-CSRF-TOKEN
+ *         required: true
+ *         schema: { type: string }
+ *         description: csrfToken value returned by /api/users/logon or /register
  *     responses:
  *       200:
  *         description: Successfully logged off
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 message:
- *                   type: string
- *                   example: "Logged off successfully"
  *       401:
  *         description: Unauthorized - invalid or missing token
  *       500:
